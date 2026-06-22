@@ -25,11 +25,16 @@ import {
 import { Message, MessageContent, MessageResponse } from '@/components/ai-elements/message'
 import { models } from '@/models'
 import { LanguageModel } from 'ai'
+import { toast } from 'sonner'
 
 const Page = () => {
   const [model, setModel] = useState<LanguageModel>(models[0])
   const [text, setText] = useState<string>('')
-  const { messages, status, sendMessage } = useChat()
+  const { messages, status, sendMessage } = useChat({
+    onError: (error) => {
+      toast.error(error.message)
+    }
+  })
 
   const handleSubmit = (message: PromptInputMessage) => {
     const hasText = Boolean(message.text)
