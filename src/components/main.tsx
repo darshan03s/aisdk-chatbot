@@ -1,0 +1,9 @@
+import { cn } from '@/lib/utils'
+
+type Props = React.ComponentProps<'main'>
+
+const Main = ({ className, ...props }: Props) => {
+  return <main className={cn('h-[calc(100vh-var(--header-height))]', className)} {...props} />
+}
+
+export default Main
