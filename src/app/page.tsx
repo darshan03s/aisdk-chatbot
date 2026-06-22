@@ -66,7 +66,9 @@ const Page = () => {
                     switch (part.type) {
                       case 'text':
                         return (
-                          <MessageResponse key={`${message.id}-${i}`}>{part.text}</MessageResponse>
+                          <MessageResponse mode="streaming" key={`${message.id}-${i}`}>
+                            {part.text}
+                          </MessageResponse>
                         )
                       default:
                         return null
