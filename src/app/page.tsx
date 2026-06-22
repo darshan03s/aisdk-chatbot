@@ -20,12 +20,14 @@ import { useChat } from '@ai-sdk/react'
 import {
   Conversation,
   ConversationContent,
+  ConversationEmptyState,
   ConversationScrollButton
 } from '@/components/ai-elements/conversation'
 import { Message, MessageContent, MessageResponse } from '@/components/ai-elements/message'
 import { models } from '@/models'
 import { LanguageModel } from 'ai'
 import { toast } from 'sonner'
+import { MessageCircleIcon } from 'lucide-react'
 
 const Page = () => {
   const [model, setModel] = useState<LanguageModel>(models[0])
@@ -58,6 +60,13 @@ const Page = () => {
     <Main className="max-w-3xl mx-auto w-full p-2">
       <div className="flex flex-col h-full">
         <Conversation className="flex-1">
+          {messages.length === 0 && (
+            <ConversationEmptyState
+              icon={<MessageCircleIcon className="size-12" />}
+              title="No messages yet"
+              description="Start a conversation to see messages here"
+            />
+          )}
           <ConversationContent className="scrollbar-hidden">
             {messages.map((message) => (
               <Message from={message.role} key={message.id}>
