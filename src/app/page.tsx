@@ -30,7 +30,7 @@ import { toast } from 'sonner'
 const Page = () => {
   const [model, setModel] = useState<LanguageModel>(models[0])
   const [text, setText] = useState<string>('')
-  const { messages, status, sendMessage } = useChat({
+  const { messages, status, sendMessage, stop } = useChat({
     onError: (error) => {
       toast.error(error.message)
     }
@@ -104,7 +104,11 @@ const Page = () => {
                 </PromptInputSelectContent>
               </PromptInputSelect>
             </PromptInputTools>
-            <PromptInputSubmit disabled={!text && !status} status={status} />
+            <PromptInputSubmit
+              disabled={!text && !status}
+              status={status}
+              onClick={status === 'streaming' ? stop : undefined}
+            />
           </PromptInputFooter>
         </PromptInput>
       </div>
