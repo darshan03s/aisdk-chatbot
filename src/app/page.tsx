@@ -7,7 +7,13 @@ import {
   type PromptInputMessage,
   PromptInputSubmit,
   PromptInputTextarea,
-  PromptInputFooter
+  PromptInputFooter,
+  PromptInputTools,
+  PromptInputSelect,
+  PromptInputSelectTrigger,
+  PromptInputSelectValue,
+  PromptInputSelectContent,
+  PromptInputSelectItem
 } from '@/components/ai-elements/prompt-input'
 import { useState } from 'react'
 import { useChat } from '@ai-sdk/react'
@@ -17,8 +23,11 @@ import {
   ConversationScrollButton
 } from '@/components/ai-elements/conversation'
 import { Message, MessageContent, MessageResponse } from '@/components/ai-elements/message'
+import { models } from '@/models'
+import { LanguageModel } from 'ai'
 
 const Page = () => {
+  const [model, setModel] = useState<LanguageModel>(models[0])
   const [text, setText] = useState<string>('')
   const { messages, status, sendMessage } = useChat()
 
@@ -27,9 +36,16 @@ const Page = () => {
     if (!hasText) {
       return
     }
-    sendMessage({
-      text: message.text
-    })
+    sendMessage(
+      {
+        text: message.text
+      },
+      {
+        body: {
+          model: model
+        }
+      }
+    )
     setText('')
   }
 
@@ -61,7 +77,26 @@ const Page = () => {
           <PromptInputBody>
             <PromptInputTextarea onChange={(e) => setText(e.target.value)} value={text} />
           </PromptInputBody>
-          <PromptInputFooter className="justify-end">
+          <PromptInputFooter>
+            <PromptInputTools>
+              <PromptInputSelect
+                onValueChange={(value) => {
+                  setModel(value)
+                }}
+                value={model as string}
+              >
+                <PromptInputSelectTrigger>
+                  <PromptInputSelectValue />
+                </PromptInputSelectTrigger>
+                <PromptInputSelectContent side="top" position="popper" className="p-2">
+                  {models.map((model) => (
+                    <PromptInputSelectItem key={model as string} value={model as string}>
+                      {model as string}
+                    </PromptInputSelectItem>
+                  ))}
+                </PromptInputSelectContent>
+              </PromptInputSelect>
+            </PromptInputTools>
             <PromptInputSubmit disabled={!text && !status} status={status} />
           </PromptInputFooter>
         </PromptInput>
